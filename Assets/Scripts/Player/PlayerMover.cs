@@ -4,9 +4,6 @@ using UnityEngine;
 [RequireComponent(typeof(CharacterController))]
 public class PlayerMover : MonoBehaviour
 {
-    private const float _groundedVerticalForce = -0.1f;
-    private const float _zeroVelocity = 0f;
-
     [SerializeField] private float _speed = 6f;
     [SerializeField] private float _fallSpeedMultiplier = 4f;
     [SerializeField] private CharacterController _controller;
@@ -14,6 +11,8 @@ public class PlayerMover : MonoBehaviour
 
     private Vector3 _moveInput;
     private float _verticalVelocity;
+    private float _zeroVelocity = 0f;
+    private float _groundedVerticalForce = -0.1f;
 
     private void Start()
     {

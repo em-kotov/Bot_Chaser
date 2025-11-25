@@ -4,14 +4,13 @@ using UnityEngine;
 [RequireComponent(typeof(Rigidbody))]
 public class BotMover : MonoBehaviour
 {
-    private const float _zeroVelocity = 0f;
-
     [SerializeField] private float _speed = 3f;
     [SerializeField] private float _minDistance = 2f;
     [SerializeField] private Rigidbody _rigidbody;
     [SerializeField] private Transform _player;
 
     private float _verticalVelocity;
+    private float _zeroVelocity = 0f;
 
     private void Start()
     {
