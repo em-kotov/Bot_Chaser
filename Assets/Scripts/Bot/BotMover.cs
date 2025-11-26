@@ -27,10 +27,12 @@ public class BotMover : MonoBehaviour
 
     private void Update()
     {
-        if (_rigidbody != null && _player != null)
+        if (_rigidbody == null || _player == null)
         {
-            Move();
+            return;
         }
+
+        Move();
     }
 
     private void Move()

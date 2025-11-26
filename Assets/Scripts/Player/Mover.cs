@@ -2,48 +2,31 @@ using System;
 using UnityEngine;
 
 [RequireComponent(typeof(CharacterController))]
-public class PlayerMover : MonoBehaviour
+public class Mover : MonoBehaviour
 {
     [SerializeField] private float _speed = 6f;
     [SerializeField] private float _fallSpeedMultiplier = 4f;
     [SerializeField] private CharacterController _controller;
-    [SerializeField] private Transform _player;
 
-    private Vector3 _moveInput;
     private float _verticalVelocity;
-    private float _zeroVelocity = 0f;
     private float _groundedVerticalForce = -0.1f;
 
     private void Start()
     {
-        if (_player == null)
-        {
-            _player = transform;
-        }
-
         if (_controller == null)
         {
             throw new ArgumentNullException(nameof(_controller));
         }
     }
 
-    private void Update()
+    public void Move(Vector3 direction)
     {
-        if (_controller != null)
+        if (_controller == null)
         {
-            HandleInput();
-            Move();
+            return;
         }
-    }
 
-    private void HandleInput()
-    {
-        _moveInput = new Vector3(Input.GetAxis("Horizontal"), _zeroVelocity, Input.GetAxis("Vertical"));
-    }
-
-    private void Move()
-    {
-        Vector3 motion = _speed * Time.deltaTime * _moveInput;
+        Vector3 motion = _speed * Time.deltaTime * direction;
         motion.y = GetVerticalVelocity();
         _controller.Move(motion);
     }
